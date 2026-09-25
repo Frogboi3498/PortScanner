@@ -1,0 +1,304 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B0B000000000000000000001 /* PortScannerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F000000000000000000001 /* PortScannerApp.swift */; };
+		B0B000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F000000000000000000002 /* ContentView.swift */; };
+		B0B000000000000000000003 /* ScannerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F000000000000000000003 /* ScannerEngine.swift */; };
+		B0B000000000000000000004 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F000000000000000000004 /* WebView.swift */; };
+		B0B000000000000000000005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F0F000000000000000000007 /* Assets.xcassets */; };
+		B0B000000000000000000006 /* ConnectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F000000000000000000008 /* ConnectionStore.swift */; };
+		B0B000000000000000000007 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F000000000000000000009 /* Platform.swift */; };
+		B0B000000000000000000008 /* MinecraftSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F00000000000000000000A /* MinecraftSetup.swift */; };
+		B0B000000000000000000009 /* TailscaleSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F00000000000000000000B /* TailscaleSetup.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F0F000000000000000000001 /* PortScannerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortScannerApp.swift; sourceTree = "<group>"; };
+		F0F000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F0F000000000000000000003 /* ScannerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerEngine.swift; sourceTree = "<group>"; };
+		F0F000000000000000000004 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
+		F0F000000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F0F000000000000000000006 /* PortScanner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PortScanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F0F000000000000000000007 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F0F000000000000000000008 /* ConnectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionStore.swift; sourceTree = "<group>"; };
+		F0F000000000000000000009 /* Platform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
+		F0F00000000000000000000A /* MinecraftSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinecraftSetup.swift; sourceTree = "<group>"; };
+		F0F00000000000000000000B /* TailscaleSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TailscaleSetup.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E0E000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A0A000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A0A000000000000000000002 /* PortScanner */,
+				A0A000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A0A000000000000000000002 /* PortScanner */ = {
+			isa = PBXGroup;
+			children = (
+				F0F000000000000000000001 /* PortScannerApp.swift */,
+				F0F000000000000000000002 /* ContentView.swift */,
+				F0F000000000000000000003 /* ScannerEngine.swift */,
+				F0F000000000000000000004 /* WebView.swift */,
+				F0F000000000000000000008 /* ConnectionStore.swift */,
+				F0F000000000000000000009 /* Platform.swift */,
+				F0F00000000000000000000A /* MinecraftSetup.swift */,
+				F0F00000000000000000000B /* TailscaleSetup.swift */,
+				F0F000000000000000000005 /* Info.plist */,
+				F0F000000000000000000007 /* Assets.xcassets */,
+			);
+			path = PortScanner;
+			sourceTree = "<group>";
+		};
+		A0A000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F0F000000000000000000006 /* PortScanner.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C0C000000000000000000001 /* PortScanner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2B2B00000000000000000002 /* Build configuration list for PBXNativeTarget "PortScanner" */;
+			buildPhases = (
+				E0E000000000000000000001 /* Sources */,
+				E0E000000000000000000002 /* Frameworks */,
+				E0E000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PortScanner;
+			productName = PortScanner;
+			productReference = F0F000000000000000000006 /* PortScanner.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D0D000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					C0C000000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 2B2B00000000000000000001 /* Build configuration list for PBXProject "PortScanner" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A0A000000000000000000001;
+			productRefGroup = A0A000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C0C000000000000000000001 /* PortScanner */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E0E000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0B000000000000000000005 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E0E000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0B000000000000000000001 /* PortScannerApp.swift in Sources */,
+				B0B000000000000000000002 /* ContentView.swift in Sources */,
+				B0B000000000000000000003 /* ScannerEngine.swift in Sources */,
+				B0B000000000000000000004 /* WebView.swift in Sources */,
+				B0B000000000000000000009 /* TailscaleSetup.swift in Sources */,
+				B0B000000000000000000008 /* MinecraftSetup.swift in Sources */,
+				B0B000000000000000000007 /* Platform.swift in Sources */,
+				B0B000000000000000000006 /* ConnectionStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1A1A00000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = auto;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		1A1A00000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = auto;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		1A1A00000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PortScanner/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Port Scanner";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.PortScanner;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1A1A00000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PortScanner/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Port Scanner";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.PortScanner;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2B2B00000000000000000001 /* Build configuration list for PBXProject "PortScanner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A1A00000000000000000001 /* Debug */,
+				1A1A00000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2B2B00000000000000000002 /* Build configuration list for PBXNativeTarget "PortScanner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A1A00000000000000000003 /* Debug */,
+				1A1A00000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D0D000000000000000000001 /* Project object */;
+}

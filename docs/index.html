@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Port Scanner: find every web page on your server</title>
+<meta name="description" content="Scan your own servers, find every open port, and open the web pages on them in one click. For Mac, iPhone, iPad and Windows.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{
+  --bg:#0b0c0d; --ink:#f2f1ec; --mute:#a9a79e; --line:#26282a; --card:#131517;
+  --accent:#ffb84d; --on-accent:#141414; --code:#0f1112;
+}
+@media (prefers-color-scheme:light){
+  :root{ --bg:#f6f5f1; --ink:#17181a; --mute:#5b5a55; --line:#d9d6cc; --card:#fffefb;
+         --accent:#9a5200; --on-accent:#ffffff; --code:#efede6; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",system-ui,sans-serif}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:12px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 14px}
+.mute{color:var(--mute)}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none}
+nav .brand img{width:32px;height:32px;border-radius:8px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--mute);text-decoration:none;font-size:15px}
+nav ul a:hover{color:var(--ink)}
+@media (max-width:640px){nav ul{display:none}}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding:46px 0 70px}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:20px}}
+.hero h1{font-size:clamp(38px,6.4vw,64px);margin-bottom:16px}
+.hero p.lead{font-size:20px;color:var(--mute);max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:hover{filter:brightness(1.08)}
+.small{font-size:14px;color:var(--mute);margin-top:14px}
+
+.echo{justify-self:center;width:min(100%,320px)}
+.echo svg{width:100%;height:auto;display:block}
+.echo .ring{fill:none;stroke:var(--ink);stroke-width:11;stroke-linecap:round;opacity:.9}
+.echo .dot{fill:var(--accent)}
+@media (prefers-reduced-motion:no-preference){
+  .echo .ring{animation:pulse 3.2s ease-in-out infinite}
+  .echo .r2{animation-delay:.35s}.echo .r3{animation-delay:.7s}
+}
+@keyframes pulse{0%,100%{opacity:.25}45%{opacity:1}}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.card ol{margin:10px 0 0;padding-left:20px;color:var(--mute);font-size:16px}
+.card ol li{margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+code,pre{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px}
+code{background:var(--code);padding:2px 6px;border-radius:5px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0}
+.tablewrap{overflow-x:auto;margin-top:22px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:14px}
+footer{padding:38px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="32" height="32">Port Scanner</a>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#get">Get it</a></li>
+      <li><a href="#servers">Server tools</a></li>
+      <li><a href="#testing">Try it</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <h1>Find every web page on your server.</h1>
+      <p class="lead">Give Port Scanner a server address. It checks the ports, spots the ones serving web pages, and opens each page for you, right in the app.</p>
+      <div class="btns">
+        <a class="btn primary" data-gh="zip" href="#get">Download</a>
+        <a class="btn" data-gh="repo" href="#get">View on GitHub</a>
+      </div>
+      <p class="small">Mac and iPhone/iPad (macOS 13 / iOS 16 or newer) &middot; Windows 10 and 11 &middot; free</p>
+    </div>
+    <div class="echo" aria-hidden="true">
+      <svg viewBox="-20 -150 190 300">
+        <path class="ring r1" d="M 0 -40 A 40 40 0 0 1 0 40"/>
+        <path class="ring r2" d="M 40 -84 A 90 90 0 0 1 40 84"/>
+        <path class="ring r3" d="M 80 -128 A 140 140 0 0 1 80 128"/>
+        <circle class="dot" cx="118" cy="-46" r="9"/>
+        <circle class="dot" cx="148" cy="30" r="7"/>
+      </svg>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="mute">Built for people who run their own servers and want to know what is actually reachable.</p>
+    <div class="grid">
+      <div class="card"><h3>Fast port scan</h3><p>Checks thousands of ports in seconds. Pick a preset like Web ports or Common services, or type your own range.</p></div>
+      <div class="card"><h3>Loads the web pages</h3><p>Every open port is tried over http and https. Pages show their title and status, and open in a preview inside the app.</p></div>
+      <div class="card"><h3>Knows the services</h3><p>Ports are labelled, so 22 is SSH, 5432 is PostgreSQL and 3389 is Remote Desktop.</p></div>
+      <div class="card"><h3>SSH lookup <span class="mute">(Mac)</span></h3><p>Log in and ask the server what it is really listening on, including ports a firewall hides from the outside.</p></div>
+      <div class="card"><h3>Remembers you</h3><p>Recent connections live in their own menu. Passwords are only kept if you tick the Keychain box.</p></div>
+      <div class="card"><h3>Filter and export</h3><p>Search results, show web pages only, copy the list, or save a CSV.</p></div>
+    </div>
+  </section>
+
+  <section id="get">
+    <h2>Get it</h2>
+    <p class="mute">Download the project once, then follow the steps for your device. Nothing else to install on Windows.</p>
+    <div class="btns" style="margin:14px 0 6px">
+      <a class="btn primary" data-gh="zip" href="#get">Download the project (ZIP)</a>
+      <a class="btn" data-gh="repo" href="#get">Browse the files</a>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Mac</span>
+        <h3>Xcode</h3>
+        <ol>
+          <li>Open <code>mac-ios/PortScanner.xcodeproj</code></li>
+          <li>Press <code>&#8984;R</code></li>
+        </ol>
+      </div>
+      <div class="card">
+        <span class="tag">iPhone and iPad</span>
+        <h3>Same project</h3>
+        <ol>
+          <li>Open the same Xcode project</li>
+          <li>Choose your device or a simulator</li>
+          <li>For a real device, pick your Team under Signing &amp; Capabilities</li>
+        </ol>
+      </div>
+      <div class="card">
+        <span class="tag">Windows</span>
+        <h3>Nothing to install</h3>
+        <ol>
+          <li>Open the <code>windows</code> folder</li>
+          <li>Double-click <code>Run Port Scanner.bat</code></li>
+          <li>If SmartScreen warns you, choose More info, then Run anyway</li>
+        </ol>
+      </div>
+    </div>
+    <p class="small">The SSH lookup and Keychain password are Mac-only. iPhone and iPad ask permission to use your local network the first time you scan.</p>
+  </section>
+
+  <section id="servers">
+    <h2>Set up the server, too</h2>
+    <p class="mute">Two buttons in the app give you the right install commands for the server's operating system. On the Mac and Windows apps, one click runs them in a terminal window, on this machine or on the server over SSH. The password is typed in that window, so the app never sees it.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Tool</th><th>Linux</th><th>macOS</th><th>Windows</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Minecraft server</strong><br><span class="mute">Crafty Controller</span></td><td>Official install script</td><td>Homebrew and Python steps from Crafty's docs</td><td>Crafty's portable download</td></tr>
+          <tr><td><strong>Friends join, no port forwarding</strong><br><span class="mute">playit.gg</span></td><td>apt repository</td><td>Guided download</td><td><code>winget</code></td></tr>
+          <tr><td><strong>Private network</strong><br><span class="mute">Tailscale</span></td><td>Install script</td><td>Homebrew cask</td><td><code>winget</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Tailscale is private to your own devices and people you invite. Use playit.gg when you want a public Minecraft address.</p>
+  </section>
+
+  <section id="testing">
+    <h2>Try it on your own computer</h2>
+    <p class="mute">Not sure what to scan? <code>tools/LaunchTestSites.swift</code> starts about 40 small test sites on your Mac, including a login page, a redirect, error pages and two ports that are not web servers. Then scan <code>127.0.0.1</code>.</p>
+<pre><code>swift tools/LaunchTestSites.swift</code></pre>
+    <p class="small">Press Ctrl+C in Terminal to stop them.</p>
+  </section>
+
+  <footer>
+    <p><strong style="color:var(--ink)">Use it on servers you own or have permission to test.</strong> Scanning other people's servers can be against the law or their rules.</p>
+    <p>Not affiliated with Mojang, Crafty Controller, playit.gg or Tailscale. Their names belong to them.</p>
+  </footer>
+</div>
+
+<script>
+// Set this once and every button on the page points at your repository.
+var REPO = "YOUR-USERNAME/YOUR-REPO";
+
+var links = {
+  repo: "https://github.com/" + REPO,
+  zip: "https://github.com/" + REPO + "/archive/refs/heads/main.zip"
+};
+document.querySelectorAll("[data-gh]").forEach(function (a) {
+  if (REPO.indexOf("YOUR-") === 0) return;   // leave the links alone until REPO is set
+  a.href = links[a.getAttribute("data-gh")];
+});
+</script>
+</body>
+</html>
