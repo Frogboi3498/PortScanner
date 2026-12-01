@@ -1,32 +1,46 @@
-name: Xcode - Build and Analyze
+name: Build app
 
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
-    name: Build with xcodebuild
     runs-on: macos-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Build
         run: |
           proj=$(find . -name "*.xcodeproj" -not -path "*/.build/*" | head -n 1)
-          if [ -n "$proj" ]; then
-            cd "$(dirname "$proj")"
-            name=$(basename "$proj")
-            scheme=$(xcodebuild -list -json -project "$name" | ruby -rjson -e 'p=JSON.parse(STDIN.read)["project"]; puts((p["schemes"] || p["targets"])[0])')
-            echo "Building scheme: $scheme"
-            xcodebuild clean build analyze -scheme "$scheme" -project "$name" CODE_SIGNING_ALLOWED=NO | xcpretty && exit ${PIPESTATUS[0]}
-          elif [ -f Package.swift ]; then
-            swift build
-          else
-            echo "No Xcode project or Package.swift found in the repo"
-            exit 1
-          fi
+          if [ -z "$proj" ]; then echo "No .xcodeproj found in the repo"; exit 1; fi
+          cd "$(dirname "$proj")"
+          name=$(basename "$proj")
+          scheme=$(xcodebuild -list -json -project "$name" | ruby -rjson -e 'p=JSON.parse(STDIN.read)["project"]; puts((p["schemes"] || p["targets"])[0])')
+          echo "Building scheme: $scheme"
+          xcodebuild build -project "$name" -scheme "$scheme" -configuration Release \
+            -derivedDataPath "$GITHUB_WORKSPACE/build" \
+            CODE_SIGNING_ALLOWED=NO | xcpretty && exit ${PIPESTATUS[0]}
+
+      - name: Zip the app
+        run: |
+          app=$(find build/Build/Products/Release -maxdepth 1 -name "*.app" | head -n 1)
+          if [ -z "$app" ]; then echo "No .app was produced"; exit 1; fi
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$GITHUB_WORKSPACE/PortScanner-mac.zip"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PortScanner-mac
+          path: PortScanner-mac.zip
+
+      - name: Attach to release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" PortScanner-mac.zip --generate-notes
