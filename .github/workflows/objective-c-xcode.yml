@@ -8,23 +8,25 @@ on:
 
 jobs:
   build:
-    name: Build and analyse default scheme using xcodebuild command
+    name: Build with xcodebuild
     runs-on: macos-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set Default Scheme
-        run: |
-          scheme_list=$(xcodebuild -list -json | tr -d "\n")
-          default=$(echo $scheme_list | ruby -e "require 'json'; puts JSON.parse(STDIN.gets)['project']['targets'][0]")
-          echo $default | cat >default
-          echo Using default scheme: $default
+
       - name: Build
-        env:
-          scheme: ${{ 'default' }}
         run: |
-          if [ $scheme = default ]; then scheme=$(cat default); fi
-          if [ "`ls -A | grep -i \\.xcworkspace\$`" ]; then filetype_parameter="workspace" && file_to_build="`ls -A | grep -i \\.xcworkspace\$`"; else filetype_parameter="project" && file_to_build="`ls -A | grep -i \\.xcodeproj\$`"; fi
-          file_to_build=`echo $file_to_build | awk '{$1=$1;print}'`
-          xcodebuild clean build analyze -scheme "$scheme" -"$filetype_parameter" "$file_to_build" | xcpretty && exit ${PIPESTATUS[0]}
+          proj=$(find . -name "*.xcodeproj" -not -path "*/.build/*" | head -n 1)
+          if [ -n "$proj" ]; then
+            cd "$(dirname "$proj")"
+            name=$(basename "$proj")
+            scheme=$(xcodebuild -list -json -project "$name" | ruby -rjson -e 'p=JSON.parse(STDIN.read)["project"]; puts((p["schemes"] || p["targets"])[0])')
+            echo "Building scheme: $scheme"
+            xcodebuild clean build analyze -scheme "$scheme" -project "$name" CODE_SIGNING_ALLOWED=NO | xcpretty && exit ${PIPESTATUS[0]}
+          elif [ -f Package.swift ]; then
+            swift build
+          else
+            echo "No Xcode project or Package.swift found in the repo"
+            exit 1
+          fi
