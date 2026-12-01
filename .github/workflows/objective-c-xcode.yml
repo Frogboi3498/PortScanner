@@ -27,10 +27,15 @@ jobs:
             -derivedDataPath "$GITHUB_WORKSPACE/build" \
             CODE_SIGNING_ALLOWED=NO | xcpretty && exit ${PIPESTATUS[0]}
 
-      - name: Zip the app
+      - name: Ad-hoc sign
         run: |
           app=$(find build/Build/Products/Release -maxdepth 1 -name "*.app" | head -n 1)
           if [ -z "$app" ]; then echo "No .app was produced"; exit 1; fi
+          codesign --force --deep --sign - "$app"
+
+      - name: Zip the app
+        run: |
+          app=$(find build/Build/Products/Release -maxdepth 1 -name "*.app" | head -n 1)
           ditto -c -k --sequesterRsrc --keepParent "$app" "$GITHUB_WORKSPACE/PortScanner-mac.zip"
 
       - name: Upload artifact
